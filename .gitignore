@@ -1,9 +1,5 @@
-# project
-_site
-.sass-cache
-.vagrant
-
-# general
+node_modules/
+dist/
+.astro/
 .DS_Store
 Thumbs.db
-ehthumbs.db

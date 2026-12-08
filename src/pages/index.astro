@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="AWS na prática">
+  <h1>Engenharia e arquitetura na AWS</h1>
+  <p class="byline">Laboratórios e vídeos de Caio Ferreira</p>
+
+  <p>Aqui compartilho o que venho testando sobre CDC, integração entre sistemas e redes na AWS. Em cada lab, mostro como montei o ambiente e como conferir o resultado.</p>
+
+  <section aria-labelledby="laboratorios">
+    <h2 id="laboratorios">Laboratórios AWS</h2>
+
+    <h3><a href="https://github.com/caiocf/estudos_aws/tree/main/msk/msk-kafka-connect">CDC e Outbox com Aurora PostgreSQL e MSK Connect</a></h3>
+    <p>Insira um evento na outbox, acompanhe o fluxo pelo Debezium e confira a mensagem no tópico Kafka.</p>
+    <p><a href="/artigos/postgresql-kafka-cdc-outbox/">Leia o artigo: do PostgreSQL ao Kafka com CDC e Outbox</a></p>
+
+    <h3><a href="https://github.com/caiocf/estudos_aws/tree/main/applications/cloudwatch-logs-cross-account-apigw">Logs do API Gateway entre contas</a></h3>
+    <p>Acompanhe os logs do API Gateway até um stream Kinesis em outra conta e veja como as permissões ligam origem e destino.</p>
+
+    <h3><a href="https://github.com/caiocf/estudos_aws/tree/main/route53/weighted-multivalue-route53-private-zone">DNS privado com Route 53</a></h3>
+    <p>Compare a resolução DNS das políticas Weighted e Multivalue Answer a partir de uma instância dentro da VPC.</p>
+
+    <p><a href="https://github.com/caiocf/estudos_aws">Ver todos os laboratórios no GitHub</a></p>
+  </section>
+
+  <section aria-labelledby="outros-projetos">
+    <h2 id="outros-projetos">Outros projetos</h2>
+    <ul>
+      <li><a href="https://github.com/caiocf/aws-lf-datamesh-bank-mkcf">Data mesh bancário com AWS Lake Formation</a></li>
+      <li><a href="https://github.com/caiocf/estudos_aws/tree/main/redshift/simple-table-load-and-mask">Mascaramento de dados no Redshift</a></li>
+      <li><a href="https://github.com/caiocf/estudos_aws/tree/main/lakeformation/lake-formation-01">Permissões com Lake Formation e Athena</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="videos">
+    <h2 id="videos">Vídeos</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=N_4JmLH4ylc">Spring Boot com RDS MySQL e rotação de credenciais no Secrets Manager</a></li>
+      <li>AWS RDS e boas práticas para produção · <a href="https://www.youtube.com/watch?v=-WmAHGRIShw">Parte 1</a> e <a href="https://www.youtube.com/watch?v=MbULiJVDzlw">Parte 2</a></li>
+    </ul>
+    <p><a href="https://www.youtube.com/@caioferreira8574/videos">Ver todos os vídeos no YouTube</a></p>
+  </section>
+</Layout>

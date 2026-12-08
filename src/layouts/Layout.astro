@@ -1,0 +1,32 @@
+---
+import '../styles/site.css';
+const { title } = Astro.props.frontmatter ?? Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Laboratórios e vídeos de AWS em português, por Caio Ferreira." />
+    <title>{title} | Caio Ferreira</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+      <nav class="container" aria-label="Navegação principal">
+        <a class="brand" href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Caio Ferreira</a>
+        <ul>
+          <li><a href="/aboutme/" aria-current={currentPath === '/aboutme' ? 'page' : undefined}>Sobre mim</a></li>
+          <li><a href="https://github.com/caiocf">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/caiocf/">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@caioferreira8574">YouTube</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="conteudo" class="container">
+      <slot />
+    </main>
+  </body>
+</html>
