@@ -105,17 +105,40 @@ a:focus-visible {
   transform: translateY(0);
 }
 
-.language-switch {
-  display: inline-flex;
+.language-control,
+.language-options {
+  display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.35rem;
-  padding-inline: 0.5rem;
-  border: 1px solid #d9dfdc;
-  border-radius: 0.35rem;
-  font-weight: 600;
-  text-decoration: none;
 }
 
-.language-switch:hover {
-  text-decoration: underline;
+.language-control {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}
+
+.language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2rem;
+  padding-inline: 0.4rem;
+  border-radius: 0.35rem;
+}
+
+.language-option[aria-current="true"] {
+  background: #e3f1ea;
+  color: #174f41;
+  font-weight: 700;
+}
+
+.language-option svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 45rem) {
+  .site-header nav > ul {
+    width: 100%;
+  }
 }

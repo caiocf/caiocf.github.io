@@ -15,6 +15,10 @@ const onHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
 const home = english ? '/en/' : '/';
 const about = english ? '/en/aboutme/' : '/aboutme/';
 const site = Astro.site ?? Astro.url;
+const languages = [
+  { locale: 'pt-BR', name: 'Português (Brasil)', href: path },
+  { locale: 'en', name: 'English', href: englishPath },
+];
 ---
 
 <!doctype html>
@@ -62,31 +66,41 @@ const site = Astro.site ?? Astro.url;
           <li><a href="https://github.com/caiocf">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/caiocf/">LinkedIn</a></li>
           <li><a href="https://www.youtube.com/@caioferreira8574">YouTube</a></li>
-          <li>
-            <a
-              class="language-switch"
-              href={english ? path : englishPath}
-              lang={english ? 'pt-BR' : 'en'}
-              hreflang={english ? 'pt-BR' : 'en'}
-              data-language-choice={english ? 'pt-BR' : 'en'}
-              aria-label={english ? 'Ler em português' : 'Read in English'}
-            >
-              {english ? (
-                <svg aria-hidden="true" width="19" height="14" viewBox="0 0 20 14">
-                  <rect width="20" height="14" rx="2" fill="#009c3b" />
-                  <path d="M10 2 18 7 10 12 2 7Z" fill="#ffdf00" />
-                  <circle cx="10" cy="7" r="3.2" fill="#002776" />
-                  <path d="M7 6.6c1.9-.2 3.8.3 5.5 1.5" fill="none" stroke="#fff" stroke-width=".65" />
-                </svg>
-              ) : (
-                <svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d60a5" stroke-width="1.7">
-                  <circle cx="12" cy="12" r="9" fill="#d9edff" />
-                  <ellipse cx="12" cy="12" rx="4" ry="9" />
-                  <path d="M3 12h18" />
-                </svg>
-              )}
-              {english ? 'PT' : 'EN'}
-            </a>
+          <li class="language-control">
+            <span id="language-label">{text('Idioma', 'Language')}</span>
+            <div class="language-options" role="group" aria-labelledby="language-label">
+              {languages.map(({ locale: optionLocale, name, href }) => {
+                const active = optionLocale === locale;
+                const Option = active ? 'span' : 'a';
+
+                return (
+                  <Option
+                    class="language-option"
+                    lang={optionLocale}
+                    {...(active
+                      ? { 'aria-current': 'true' }
+                      : { href, hreflang: optionLocale, 'data-language-choice': optionLocale })}
+                  >
+                    {optionLocale === 'pt-BR' ? (
+                      <svg aria-hidden="true" width="19" height="14" viewBox="0 0 20 14">
+                        <rect width="20" height="14" rx="2" fill="#009c3b" />
+                        <path d="M10 2 18 7 10 12 2 7Z" fill="#ffdf00" />
+                        <circle cx="10" cy="7" r="3.2" fill="#002776" />
+                        <path d="M7 6.6c1.9-.2 3.8.3 5.5 1.5" fill="none" stroke="#fff" stroke-width=".65" />
+                      </svg>
+                    ) : (
+                      <svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d60a5" stroke-width="1.7">
+                        <circle cx="12" cy="12" r="9" fill="#d9edff" />
+                        <ellipse cx="12" cy="12" rx="4" ry="9" />
+                        <path d="M3 12h18" />
+                      </svg>
+                    )}
+                    {name}
+                    {active && <span aria-hidden="true">✓</span>}
+                  </Option>
+                );
+              })}
+            </div>
           </li>
         </ul>
       </nav>
