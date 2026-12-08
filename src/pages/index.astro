@@ -10,16 +10,22 @@ const highlights = [
     title: 'CDC e Outbox com Aurora PostgreSQL e MSK Connect',
     description: 'Insira um evento na outbox, acompanhe o fluxo pelo Debezium e confira a mensagem no tópico Kafka.',
     href: lab('msk/msk-kafka-connect'),
+    track: 'pipelines',
+    keywords: 'replicação lógica eventos mensageria streaming Terraform',
   },
   {
     title: 'Logs do API Gateway entre contas',
     description: 'Acompanhe os logs até um stream Kinesis em outra conta e veja como a política de confiança conecta origem e destino.',
     href: lab('applications/cloudwatch-logs-cross-account-apigw'),
+    track: 'operacao',
+    keywords: 'observabilidade cross-account IAM trust policy Terraform',
   },
   {
     title: 'DNS privado com Route 53',
     description: 'Compare as políticas Weighted e Multivalue Answer a partir de uma instância dentro da VPC.',
     href: lab('route53/weighted-multivalue-route53-private-zone'),
+    track: 'redes',
+    keywords: 'roteamento zona hospedada private hosted zone DNS Terraform',
   },
 ];
 
@@ -28,50 +34,50 @@ const tracks = [
     id: 'pipelines',
     title: 'Integração e pipelines',
     labs: [
-      { title: 'Replicação com AWS DMS', description: 'Configure uma tarefa de replicação de Oracle para Redshift com Terraform.', href: lab('databases/dms/dms-module/example') },
-      { title: 'Kinesis, Lambda e S3', description: 'Envie registros ao Kinesis, processe-os com Lambda e confira os arquivos gravados no S3.', href: lab('kinesis/kinesis-data-stream-lambda-consumer') },
-      { title: 'Replicação Kafka com MirrorMaker', description: 'Explore a replicação de tópicos entre clusters Kafka com exemplos de MirrorMaker 1 e 2 em Docker Compose.', href: `${profile}/kafka_mirror_maker` },
-      { title: 'Hadoop local com HDFS e YARN', description: 'Monte um cluster com Docker Compose, valide os nós e acompanhe um job MapReduce do HDFS ao YARN.', href: `${profile}/hadoop_lab` },
-      { title: 'ETL incremental com Glue e Athena', description: 'Transforme CSV em Parquet particionado e consulte o resultado no Athena. O lab mostra onde entram os job bookmarks.', href: lab('glue/simple-glue-job') },
+      { title: 'Replicação com AWS DMS', description: 'Configure uma tarefa de replicação de Oracle para Redshift com Terraform.', href: lab('databases/dms/dms-module/example'), keywords: 'migração CDC banco de dados ETL' },
+      { title: 'Kinesis, Lambda e S3', description: 'Envie registros ao Kinesis, processe-os com Lambda e confira os arquivos gravados no S3.', href: lab('kinesis/kinesis-data-stream-lambda-consumer'), keywords: 'streaming eventos consumo serverless Terraform' },
+      { title: 'Replicação Kafka com MirrorMaker', description: 'Explore a replicação de tópicos entre clusters Kafka com exemplos de MirrorMaker 1 e 2 em Docker Compose.', href: `${profile}/kafka_mirror_maker`, keywords: 'disaster recovery recuperação de desastre mensageria streaming' },
+      { title: 'Hadoop local com HDFS e YARN', description: 'Monte um cluster com Docker Compose, valide os nós e acompanhe um job MapReduce do HDFS ao YARN.', href: `${profile}/hadoop_lab`, keywords: 'sistemas distribuídos armazenamento HDFS MapReduce big data' },
+      { title: 'ETL incremental com Glue e Athena', description: 'Transforme CSV em Parquet particionado e consulte o resultado no Athena. O lab mostra onde entram os job bookmarks.', href: lab('glue/simple-glue-job'), keywords: 'processamento batch dados S3 Spark Terraform' },
     ],
   },
   {
     id: 'redes',
     title: 'Redes e conectividade',
     labs: [
-      { title: 'VPC Endpoints para EC2, S3 e SSM', description: 'Explore endpoints Gateway e Interface e teste o acesso a serviços AWS a partir de uma instância em rede privada.', href: lab('vpc/vpc-endpoint') },
-      { title: 'VPC Peering entre regiões', description: 'Conecte VPCs em duas regiões e confira as rotas e a resolução DNS entre elas.', href: lab('vpc/vpc-peering') },
-      { title: 'VPN Site-to-Site com pfSense', description: 'Configure a ligação entre uma VPC e uma rede de laboratório com pfSense e teste a conectividade nos dois sentidos.', href: lab('vpc/vpn-site-to-site') },
+      { title: 'VPC Endpoints para EC2, S3 e SSM', description: 'Explore endpoints Gateway e Interface e teste o acesso a serviços AWS a partir de uma instância em rede privada.', href: lab('vpc/vpc-endpoint'), keywords: 'PrivateLink VPC Endpoint endpoints privados IAM Terraform' },
+      { title: 'VPC Peering entre regiões', description: 'Conecte VPCs em duas regiões e confira as rotas e a resolução DNS entre elas.', href: lab('vpc/vpc-peering'), keywords: 'conectividade inter-regional roteamento DNS Terraform' },
+      { title: 'VPN Site-to-Site com pfSense', description: 'Configure a ligação entre uma VPC e uma rede de laboratório com pfSense e teste a conectividade nos dois sentidos.', href: lab('vpc/vpn-site-to-site'), keywords: 'túnel IPsec rede híbrida Terraform' },
     ],
   },
   {
     id: 'operacao',
     title: 'Infraestrutura e operação',
     labs: [
-      { title: 'ECS em EC2 com ALB e Auto Scaling', description: 'Acompanhe o deploy da aplicação BIA e confira a saúde dos targets e as métricas de escalabilidade.', href: lab('ecs/ecs-ecs-asg-alb') },
-      { title: 'VPC Flow Logs no OpenSearch', description: 'Acompanhe o fluxo dos registros de rede pelo CloudWatch Logs e Lambda até o OpenSearch.', href: lab('opensearch/opensearch-vpc-flow-logs') },
-      { title: 'Logs de Spring Boot com ELK', description: 'Gere logs em uma aplicação Java e acompanhe o fluxo pelo Logstash até a consulta no Kibana.', href: `${profile}/app_stack_elk` },
-      { title: 'Alertas de custo com AWS Budgets', description: 'Configure alertas distintos para gasto real e previsão de gasto no mês.', href: lab('aws-budgets/budget-forecast-actual') },
+      { title: 'ECS em EC2 com ALB e Auto Scaling', description: 'Acompanhe o deploy da aplicação BIA e confira a saúde dos targets e as métricas de escalabilidade.', href: lab('ecs/ecs-ecs-asg-alb'), keywords: 'containers balanceador load balancer ECS Terraform' },
+      { title: 'VPC Flow Logs no OpenSearch', description: 'Acompanhe o fluxo dos registros de rede pelo CloudWatch Logs e Lambda até o OpenSearch.', href: lab('opensearch/opensearch-vpc-flow-logs'), keywords: 'observabilidade tráfego VPC Elasticsearch Terraform' },
+      { title: 'Logs de Spring Boot com ELK', description: 'Gere logs em uma aplicação Java e acompanhe o fluxo pelo Logstash até a consulta no Kibana.', href: `${profile}/app_stack_elk`, keywords: 'observabilidade Elasticsearch Kibana Logstash logging' },
+      { title: 'Alertas de custo com AWS Budgets', description: 'Configure alertas distintos para gasto real e previsão de gasto no mês.', href: lab('aws-budgets/budget-forecast-actual'), keywords: 'FinOps custos orçamento faturamento Terraform' },
     ],
   },
   {
     id: 'backend',
     title: 'Backend e APIs',
     labs: [
-      { title: 'API de CEP com resiliência e observabilidade', description: 'Explore a integração com os Correios em Spring Boot, com Resilience4j, métricas e rastreamento. O ambiente local usa LocalStack para SQS e DynamoDB.', href: `${profile}/cep-api-app` },
-      { title: 'Autorização de APIs com Quarkus e Keycloak', description: 'Compare o acesso de dois perfis à mesma API e veja como as roles do Keycloak são aplicadas pelo Quarkus.', href: `${profile}/quarkus-keycloak` },
-      { title: 'Fallback de cache Redis em Spring Boot', description: 'Pare o Redis e veja como a API continua respondendo ao calcular o resultado sem usar o cache.', href: `${profile}/factorial-api-redis-cache-fallback` },
-      { title: 'Lambda e API Gateway com LocalStack', description: 'Experimente uma API serverless localmente com duas formas de configuração: CLI ou Terraform.', href: `${profile}/basic-cases-with-lambda-aws/tree/main/lambda-with-api-gateway` },
-      { title: 'Servidor MCP de clima em Java', description: 'Veja como uma aplicação Spring Boot expõe ferramentas de previsão e alertas meteorológicos via MCP.', href: `${profile}/mcp-server-java-clima` },
+      { title: 'API de CEP com resiliência e observabilidade', description: 'Explore a integração com os Correios em Spring Boot, com Resilience4j, métricas e rastreamento. O ambiente local usa LocalStack para SQS e DynamoDB.', href: `${profile}/cep-api-app`, keywords: 'Java OpenTelemetry OTel OTLP Jaeger Prometheus DynamoDB observabilidade' },
+      { title: 'Autorização de APIs com Quarkus e Keycloak', description: 'Compare o acesso de dois perfis à mesma API e veja como as roles do Keycloak são aplicadas pelo Quarkus.', href: `${profile}/quarkus-keycloak`, keywords: 'Java OIDC OAuth2 autenticação autorização IAM roles' },
+      { title: 'Fallback de cache Redis em Spring Boot', description: 'Pare o Redis e veja como a API continua respondendo ao calcular o resultado sem usar o cache.', href: `${profile}/factorial-api-redis-cache-fallback`, keywords: 'Java tolerância a falhas resiliência cache degradação' },
+      { title: 'Lambda e API Gateway com LocalStack', description: 'Experimente uma API serverless localmente com duas formas de configuração: CLI ou Terraform.', href: `${profile}/basic-cases-with-lambda-aws/tree/main/lambda-with-api-gateway`, keywords: 'serverless AWS CLI Java IaC' },
+      { title: 'Servidor MCP de clima em Java', description: 'Veja como uma aplicação Spring Boot expõe ferramentas de previsão e alertas meteorológicos via MCP.', href: `${profile}/mcp-server-java-clima`, keywords: 'Spring AI agentes inteligência artificial Model Context Protocol' },
     ],
   },
   {
     id: 'governanca',
     title: 'Governança e acesso aos dados',
     labs: [
-      { title: 'Data mesh bancário com Lake Formation', description: 'Explore a arquitetura de cinco domínios simulados em uma conta e compare o acesso de BI e auditoria no Athena.', href: 'https://github.com/caiocf/aws-lf-datamesh-bank-mkcf' },
-      { title: 'Mascaramento de dados no Redshift', description: 'Rode a mesma consulta como RH e Operações para comparar os valores de e-mail e telefone.', href: lab('redshift/simple-table-load-and-mask') },
-      { title: 'Permissões com Lake Formation e Athena', description: 'Consulte dados com perfis diferentes e veja como as permissões do Lake Formation afetam o acesso.', href: lab('lakeformation/lake-formation-01') },
+      { title: 'Data mesh bancário com Lake Formation', description: 'Explore a arquitetura de cinco domínios simulados em uma conta e compare o acesso de BI e auditoria no Athena.', href: 'https://github.com/caiocf/aws-lf-datamesh-bank-mkcf', keywords: 'engenharia de dados governança CDC streaming Terraform' },
+      { title: 'Mascaramento de dados no Redshift', description: 'Rode a mesma consulta como RH e Operações para comparar os valores de e-mail e telefone.', href: lab('redshift/simple-table-load-and-mask'), keywords: 'PII segurança privacidade Dynamic Data Masking' },
+      { title: 'Permissões com Lake Formation e Athena', description: 'Consulte dados com perfis diferentes e veja como as permissões do Lake Formation afetam o acesso.', href: lab('lakeformation/lake-formation-01'), keywords: 'IAM catálogo dados permissões Terraform' },
     ],
   },
 ];
@@ -83,11 +89,30 @@ const tracks = [
 
   <p>Aqui compartilho o que venho testando sobre CDC, integração entre sistemas e redes na AWS. Em cada lab, mostro como montei o ambiente e como conferir o resultado.</p>
 
-  <section aria-labelledby="destaques">
+  <form class="lab-filter" id="lab-filter" role="search" aria-labelledby="lab-filter-title" hidden>
+    <h2 id="lab-filter-title">Buscar labs</h2>
+    <div class="filter-controls">
+      <label>
+        Palavra-chave
+        <input id="lab-query" name="q" type="search" placeholder="Ex.: Kafka, DNS ou Terraform" />
+      </label>
+      <label>
+        Trilha
+        <select id="lab-track" name="trilha">
+          <option value="">Todas as trilhas</option>
+          {tracks.map(({ id, title }) => <option value={id}>{title}</option>)}
+        </select>
+      </label>
+      <button id="lab-clear" type="button">Limpar busca</button>
+    </div>
+    <p id="lab-results" role="status" aria-live="polite" aria-atomic="true"></p>
+  </form>
+
+  <section aria-labelledby="destaques" data-lab-group>
     <h2 id="destaques">Labs em destaque</h2>
     <ul class="lab-grid">
-      {highlights.map(({ title, description, href }) => (
-        <li>
+      {highlights.map(({ title, description, href, track, keywords }) => (
+        <li data-lab data-track={track} data-keywords={`${tracks.find(({ id }) => id === track)?.title ?? ''} ${keywords}`}>
           <h3><a href={href}>{title}</a></h3>
           <p>{description}</p>
         </li>
@@ -98,19 +123,19 @@ const tracks = [
 
   <section aria-labelledby="laboratorios">
     <h2 id="laboratorios">Explore por trilha</h2>
-    <nav class="tracks-nav" aria-label="Trilhas de laboratórios">
+    <nav class="tracks-nav" aria-label="Trilhas de laboratórios" id="tracks-nav">
       <ul>
         {tracks.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
       </ul>
     </nav>
 
     {tracks.map(({ id, title, labs }) => (
-      <section class="track" aria-labelledby={id}>
+      <section class="track" aria-labelledby={id} data-lab-group>
         <h3 id={id}>{title}</h3>
         <ul class="lab-grid">
-          {labs.map(({ title, description, href }) => (
-            <li>
-              <h4><a href={href}>{title}</a></h4>
+          {labs.map(({ title: labTitle, description, href, keywords }) => (
+            <li data-lab data-track={id} data-keywords={`${title} ${keywords}`}>
+              <h4><a href={href}>{labTitle}</a></h4>
               <p>{description}</p>
             </li>
           ))}
@@ -131,7 +156,117 @@ const tracks = [
   </section>
 </Layout>
 
+<script>
+  const form = document.querySelector<HTMLFormElement>('#lab-filter');
+  const query = document.querySelector<HTMLInputElement>('#lab-query');
+  const track = document.querySelector<HTMLSelectElement>('#lab-track');
+  const clear = document.querySelector<HTMLButtonElement>('#lab-clear');
+  const results = document.querySelector<HTMLElement>('#lab-results');
+  const navigation = document.querySelector<HTMLElement>('#tracks-nav');
+
+  const normalize = (value: string) =>
+    value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR');
+
+  if (form && query && track && clear && results && navigation) {
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-lab-group]'), (element) => ({
+      element,
+      labs: Array.from(element.querySelectorAll<HTMLElement>('[data-lab]'), (card) => ({
+        card,
+        track: card.dataset.track,
+        terms: normalize(`${card.textContent ?? ''} ${card.dataset.keywords ?? ''}`),
+      })),
+    }));
+
+    const filter = () => {
+      const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+      const selectedTrack = track.value;
+      let total = 0;
+
+      for (const { element, labs } of groups) {
+        let visible = 0;
+        for (const lab of labs) {
+          const matches = (!selectedTrack || lab.track === selectedTrack) &&
+            words.every((word) => lab.terms.includes(word));
+          lab.card.hidden = !matches;
+          visible += Number(matches);
+        }
+        element.hidden = visible === 0;
+        total += visible;
+      }
+
+      navigation.hidden = words.length > 0 || selectedTrack !== '';
+      results.textContent = total === 0
+        ? 'Nenhum lab encontrado. Tente outra palavra-chave ou limpe a busca.'
+        : total === 1 ? '1 lab encontrado.' : `${total} labs encontrados.`;
+    };
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    query.addEventListener('input', filter);
+    track.addEventListener('change', filter);
+    clear.addEventListener('click', () => {
+      form.reset();
+      filter();
+      query.focus();
+    });
+    filter();
+    form.hidden = false;
+  }
+</script>
+
 <style>
+  .lab-filter {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #d9dfdc;
+    border-radius: 0.65rem;
+  }
+
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.65rem;
+  }
+
+  .filter-controls label {
+    display: grid;
+    gap: 0.25rem;
+    flex: 1 1 13rem;
+  }
+
+  .filter-controls input,
+  .filter-controls select,
+  .filter-controls button {
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #879995;
+    border-radius: 0.4rem;
+    font: inherit;
+  }
+
+  .filter-controls button {
+    color: #08604f;
+    cursor: pointer;
+  }
+
+  .filter-controls :focus-visible {
+    outline: 2px solid #08604f;
+    outline-offset: 2px;
+  }
+
+  #lab-results {
+    margin: 0.65rem 0 0;
+    color: #495a58;
+  }
+
+  .tracks-nav[hidden] {
+    display: none;
+  }
+
   .lab-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
