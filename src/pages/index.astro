@@ -31,6 +31,7 @@ const tracks = [
       { title: 'Replicação com AWS DMS', description: 'Configure uma tarefa de replicação de Oracle para Redshift com Terraform.', href: lab('databases/dms/dms-module/example') },
       { title: 'Kinesis, Lambda e S3', description: 'Envie registros ao Kinesis, processe-os com Lambda e confira os arquivos gravados no S3.', href: lab('kinesis/kinesis-data-stream-lambda-consumer') },
       { title: 'Replicação Kafka com MirrorMaker', description: 'Explore a replicação de tópicos entre clusters Kafka com exemplos de MirrorMaker 1 e 2 em Docker Compose.', href: `${profile}/kafka_mirror_maker` },
+      { title: 'Hadoop local com HDFS e YARN', description: 'Monte um cluster com Docker Compose, valide os nós e acompanhe um job MapReduce do HDFS ao YARN.', href: `${profile}/hadoop_lab` },
       { title: 'ETL incremental com Glue e Athena', description: 'Transforme CSV em Parquet particionado e consulte o resultado no Athena. O lab mostra onde entram os job bookmarks.', href: lab('glue/simple-glue-job') },
     ],
   },
@@ -58,6 +59,7 @@ const tracks = [
     title: 'Backend e APIs',
     labs: [
       { title: 'API de CEP com resiliência e observabilidade', description: 'Explore a integração com os Correios em Spring Boot, com Resilience4j, métricas e rastreamento. O ambiente local usa LocalStack para SQS e DynamoDB.', href: `${profile}/cep-api-app` },
+      { title: 'Autorização de APIs com Quarkus e Keycloak', description: 'Compare o acesso de dois perfis à mesma API e veja como as roles do Keycloak são aplicadas pelo Quarkus.', href: `${profile}/quarkus-keycloak` },
       { title: 'Fallback de cache Redis em Spring Boot', description: 'Pare o Redis e veja como a API continua respondendo ao calcular o resultado sem usar o cache.', href: `${profile}/factorial-api-redis-cache-fallback` },
       { title: 'Lambda e API Gateway com LocalStack', description: 'Experimente uma API serverless localmente com duas formas de configuração: CLI ou Terraform.', href: `${profile}/basic-cases-with-lambda-aws/tree/main/lambda-with-api-gateway` },
       { title: 'Servidor MCP de clima em Java', description: 'Veja como uma aplicação Spring Boot expõe ferramentas de previsão e alertas meteorológicos via MCP.', href: `${profile}/mcp-server-java-clima` },
