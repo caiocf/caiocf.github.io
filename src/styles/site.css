@@ -14,6 +14,10 @@ body {
   margin-inline: auto;
 }
 
+.container-wide {
+  width: min(67rem, calc(100% - 2rem));
+}
+
 .site-header {
   border-bottom: 1px solid #d9dfdc;
 }

@@ -1,36 +1,122 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const profile = 'https://github.com/caiocf';
+const repository = `${profile}/estudos_aws`;
+const lab = (path: string) => `${repository}/tree/main/${path}`;
+
+const highlights = [
+  {
+    title: 'CDC e Outbox com Aurora PostgreSQL e MSK Connect',
+    description: 'Insira um evento na outbox, acompanhe o fluxo pelo Debezium e confira a mensagem no tópico Kafka.',
+    href: lab('msk/msk-kafka-connect'),
+  },
+  {
+    title: 'Logs do API Gateway entre contas',
+    description: 'Acompanhe os logs até um stream Kinesis em outra conta e veja como a política de confiança conecta origem e destino.',
+    href: lab('applications/cloudwatch-logs-cross-account-apigw'),
+  },
+  {
+    title: 'DNS privado com Route 53',
+    description: 'Compare as políticas Weighted e Multivalue Answer a partir de uma instância dentro da VPC.',
+    href: lab('route53/weighted-multivalue-route53-private-zone'),
+  },
+];
+
+const tracks = [
+  {
+    id: 'pipelines',
+    title: 'Integração e pipelines',
+    labs: [
+      { title: 'Replicação com AWS DMS', description: 'Configure uma tarefa de replicação de Oracle para Redshift com Terraform.', href: lab('databases/dms/dms-module/example') },
+      { title: 'Kinesis, Lambda e S3', description: 'Envie registros ao Kinesis, processe-os com Lambda e confira os arquivos gravados no S3.', href: lab('kinesis/kinesis-data-stream-lambda-consumer') },
+      { title: 'Replicação Kafka com MirrorMaker', description: 'Explore a replicação de tópicos entre clusters Kafka com exemplos de MirrorMaker 1 e 2 em Docker Compose.', href: `${profile}/kafka_mirror_maker` },
+      { title: 'ETL incremental com Glue e Athena', description: 'Transforme CSV em Parquet particionado e consulte o resultado no Athena. O lab mostra onde entram os job bookmarks.', href: lab('glue/simple-glue-job') },
+    ],
+  },
+  {
+    id: 'redes',
+    title: 'Redes e conectividade',
+    labs: [
+      { title: 'VPC Endpoints para EC2, S3 e SSM', description: 'Explore endpoints Gateway e Interface e teste o acesso a serviços AWS a partir de uma instância em rede privada.', href: lab('vpc/vpc-endpoint') },
+      { title: 'VPC Peering entre regiões', description: 'Conecte VPCs em duas regiões e confira as rotas e a resolução DNS entre elas.', href: lab('vpc/vpc-peering') },
+      { title: 'VPN Site-to-Site com pfSense', description: 'Configure a ligação entre uma VPC e uma rede de laboratório com pfSense e teste a conectividade nos dois sentidos.', href: lab('vpc/vpn-site-to-site') },
+    ],
+  },
+  {
+    id: 'operacao',
+    title: 'Infraestrutura e operação',
+    labs: [
+      { title: 'ECS em EC2 com ALB e Auto Scaling', description: 'Acompanhe o deploy da aplicação BIA e confira a saúde dos targets e as métricas de escalabilidade.', href: lab('ecs/ecs-ecs-asg-alb') },
+      { title: 'VPC Flow Logs no OpenSearch', description: 'Acompanhe o fluxo dos registros de rede pelo CloudWatch Logs e Lambda até o OpenSearch.', href: lab('opensearch/opensearch-vpc-flow-logs') },
+      { title: 'Logs de Spring Boot com ELK', description: 'Gere logs em uma aplicação Java e acompanhe o fluxo pelo Logstash até a consulta no Kibana.', href: `${profile}/app_stack_elk` },
+      { title: 'Alertas de custo com AWS Budgets', description: 'Configure alertas distintos para gasto real e previsão de gasto no mês.', href: lab('aws-budgets/budget-forecast-actual') },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend e APIs',
+    labs: [
+      { title: 'API de CEP com resiliência e observabilidade', description: 'Explore a integração com os Correios em Spring Boot, com Resilience4j, métricas e rastreamento. O ambiente local usa LocalStack para SQS e DynamoDB.', href: `${profile}/cep-api-app` },
+      { title: 'Fallback de cache Redis em Spring Boot', description: 'Pare o Redis e veja como a API continua respondendo ao calcular o resultado sem usar o cache.', href: `${profile}/factorial-api-redis-cache-fallback` },
+      { title: 'Lambda e API Gateway com LocalStack', description: 'Experimente uma API serverless localmente com duas formas de configuração: CLI ou Terraform.', href: `${profile}/basic-cases-with-lambda-aws/tree/main/lambda-with-api-gateway` },
+      { title: 'Servidor MCP de clima em Java', description: 'Veja como uma aplicação Spring Boot expõe ferramentas de previsão e alertas meteorológicos via MCP.', href: `${profile}/mcp-server-java-clima` },
+    ],
+  },
+  {
+    id: 'governanca',
+    title: 'Governança e acesso aos dados',
+    labs: [
+      { title: 'Data mesh bancário com Lake Formation', description: 'Explore a arquitetura de cinco domínios simulados em uma conta e compare o acesso de BI e auditoria no Athena.', href: 'https://github.com/caiocf/aws-lf-datamesh-bank-mkcf' },
+      { title: 'Mascaramento de dados no Redshift', description: 'Rode a mesma consulta como RH e Operações para comparar os valores de e-mail e telefone.', href: lab('redshift/simple-table-load-and-mask') },
+      { title: 'Permissões com Lake Formation e Athena', description: 'Consulte dados com perfis diferentes e veja como as permissões do Lake Formation afetam o acesso.', href: lab('lakeformation/lake-formation-01') },
+    ],
+  },
+];
 ---
 
-<Layout title="AWS na prática">
+<Layout title="AWS na prática" wide>
   <h1>Engenharia e arquitetura na AWS</h1>
   <p class="byline">Laboratórios e vídeos de Caio Ferreira</p>
 
   <p>Aqui compartilho o que venho testando sobre CDC, integração entre sistemas e redes na AWS. Em cada lab, mostro como montei o ambiente e como conferir o resultado.</p>
 
-  <section aria-labelledby="laboratorios">
-    <h2 id="laboratorios">Laboratórios AWS</h2>
-
-    <h3><a href="https://github.com/caiocf/estudos_aws/tree/main/msk/msk-kafka-connect">CDC e Outbox com Aurora PostgreSQL e MSK Connect</a></h3>
-    <p>Insira um evento na outbox, acompanhe o fluxo pelo Debezium e confira a mensagem no tópico Kafka.</p>
+  <section aria-labelledby="destaques">
+    <h2 id="destaques">Labs em destaque</h2>
+    <ul class="lab-grid">
+      {highlights.map(({ title, description, href }) => (
+        <li>
+          <h3><a href={href}>{title}</a></h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
     <p><a href="/artigos/postgresql-kafka-cdc-outbox/">Leia o artigo: do PostgreSQL ao Kafka com CDC e Outbox</a></p>
-
-    <h3><a href="https://github.com/caiocf/estudos_aws/tree/main/applications/cloudwatch-logs-cross-account-apigw">Logs do API Gateway entre contas</a></h3>
-    <p>Acompanhe os logs do API Gateway até um stream Kinesis em outra conta e veja como as permissões ligam origem e destino.</p>
-
-    <h3><a href="https://github.com/caiocf/estudos_aws/tree/main/route53/weighted-multivalue-route53-private-zone">DNS privado com Route 53</a></h3>
-    <p>Compare a resolução DNS das políticas Weighted e Multivalue Answer a partir de uma instância dentro da VPC.</p>
-
-    <p><a href="https://github.com/caiocf/estudos_aws">Ver todos os laboratórios no GitHub</a></p>
   </section>
 
-  <section aria-labelledby="outros-projetos">
-    <h2 id="outros-projetos">Outros projetos</h2>
-    <ul>
-      <li><a href="https://github.com/caiocf/aws-lf-datamesh-bank-mkcf">Data mesh bancário com AWS Lake Formation</a></li>
-      <li><a href="https://github.com/caiocf/estudos_aws/tree/main/redshift/simple-table-load-and-mask">Mascaramento de dados no Redshift</a></li>
-      <li><a href="https://github.com/caiocf/estudos_aws/tree/main/lakeformation/lake-formation-01">Permissões com Lake Formation e Athena</a></li>
-    </ul>
+  <section aria-labelledby="laboratorios">
+    <h2 id="laboratorios">Explore por trilha</h2>
+    <nav class="tracks-nav" aria-label="Trilhas de laboratórios">
+      <ul>
+        {tracks.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+      </ul>
+    </nav>
+
+    {tracks.map(({ id, title, labs }) => (
+      <section class="track" aria-labelledby={id}>
+        <h3 id={id}>{title}</h3>
+        <ul class="lab-grid">
+          {labs.map(({ title, description, href }) => (
+            <li>
+              <h4><a href={href}>{title}</a></h4>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p><a href={repository}>Ver o repositório completo no GitHub</a></p>
   </section>
 
   <section aria-labelledby="videos">
@@ -42,3 +128,52 @@ import Layout from '../layouts/Layout.astro';
     <p><a href="https://www.youtube.com/@caioferreira8574/videos">Ver todos os vídeos no YouTube</a></p>
   </section>
 </Layout>
+
+<style>
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lab-grid li {
+    background: #fff;
+    border: 1px solid #d9dfdc;
+    border-radius: 0.65rem;
+    padding: 1rem;
+  }
+
+  .lab-grid h3,
+  .lab-grid h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .lab-grid p {
+    margin: 0.5rem 0 0;
+    color: #495a58;
+  }
+
+  .tracks-nav {
+    padding-block: 0;
+  }
+
+  .tracks-nav a {
+    display: block;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid #d9dfdc;
+    border-radius: 0.4rem;
+  }
+
+  .track {
+    margin-top: 1.75rem;
+  }
+
+  .track > h3 {
+    margin: 0 0 0.75rem;
+  }
+</style>

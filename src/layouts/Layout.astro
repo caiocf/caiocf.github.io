@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-const { title } = Astro.props.frontmatter ?? Astro.props;
+const { title, wide = false } = Astro.props.frontmatter ?? Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
@@ -25,7 +25,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         </ul>
       </nav>
     </header>
-    <main id="conteudo" class="container">
+    <main id="conteudo" class:list={['container', { 'container-wide': wide }]}>
       <slot />
     </main>
   </body>
