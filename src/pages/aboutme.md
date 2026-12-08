@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Layout.astro
 title: Sobre mim
+page: about
 ---
 
 # Sobre mim

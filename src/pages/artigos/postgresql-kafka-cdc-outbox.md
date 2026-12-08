@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/Layout.astro
 title: Do PostgreSQL ao Kafka na AWS com CDC e Outbox
+page: outbox
 ---
 
 # Do PostgreSQL ao Kafka na AWS com CDC e Outbox

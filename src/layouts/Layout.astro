@@ -1,32 +1,108 @@
 ---
 import '../styles/site.css';
-const { title, wide = false } = Astro.props.frontmatter ?? Astro.props;
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const { title, wide = false, locale = 'pt-BR', page = 'home' } = Astro.props.frontmatter ?? Astro.props;
+const english = locale === 'en';
+const text = (pt: string, en: string) => english ? en : pt;
+const routes = {
+  home: '/',
+  about: '/aboutme/',
+  outbox: '/artigos/postgresql-kafka-cdc-outbox/',
+} as const;
+const path = routes[page as keyof typeof routes] ?? routes.home;
+const englishPath = `/en${path}`;
+const onHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
+const home = english ? '/en/' : '/';
+const about = english ? '/en/aboutme/' : '/aboutme/';
+const site = Astro.site ?? Astro.url;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Laboratórios e vídeos de AWS em português, por Caio Ferreira." />
+    <meta name="description" content={text('Laboratórios e vídeos de AWS em português, por Caio Ferreira.', 'AWS labs and videos by Caio Ferreira.')} />
     <title>{title} | Caio Ferreira</title>
+    {page !== 'not-found' && (
+      <>
+        <link rel="canonical" href={new URL(english ? englishPath : path, site)} />
+        <link rel="alternate" hreflang="pt-BR" href={new URL(path, site)} />
+        <link rel="alternate" hreflang="en" href={new URL(englishPath, site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(path, site)} />
+      </>
+    )}
+    {Astro.url.pathname === '/' && (
+      <script is:inline>
+        (() => {
+          let language;
+          try {
+            language = localStorage.getItem('portfolio-language');
+          } catch {
+            // Browser language still works when storage is unavailable.
+          }
+          if (language !== 'en' && language !== 'pt-BR') {
+            const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+            language = preferences
+              .map((preference) => preference?.toLowerCase().split('-')[0])
+              .find((preference) => preference === 'en' || preference === 'pt');
+          }
+          if (language === 'en') window.location.replace('/en/' + location.search + location.hash);
+        })();
+      </script>
+    )}
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <a class="skip-link" href="#conteudo">{text('Ir para o conteúdo', 'Skip to content')}</a>
     <header class="site-header">
-      <nav class="container" aria-label="Navegação principal">
-        <a class="brand" href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Caio Ferreira</a>
+      <nav class="container" aria-label={text('Navegação principal', 'Main navigation')}>
+        <a class="brand" href={home} aria-current={onHome ? 'page' : undefined}>Caio Ferreira</a>
         <ul>
-          <li><a href="/aboutme/" aria-current={currentPath === '/aboutme' ? 'page' : undefined}>Sobre mim</a></li>
+          <li><a href={about} aria-current={page === 'about' ? 'page' : undefined}>{text('Sobre mim', 'About me')}</a></li>
           <li><a href="https://github.com/caiocf">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/caiocf/">LinkedIn</a></li>
           <li><a href="https://www.youtube.com/@caioferreira8574">YouTube</a></li>
+          <li>
+            <a
+              class="language-switch"
+              href={english ? path : englishPath}
+              lang={english ? 'pt-BR' : 'en'}
+              hreflang={english ? 'pt-BR' : 'en'}
+              data-language-choice={english ? 'pt-BR' : 'en'}
+              aria-label={english ? 'Ler em português' : 'Read in English'}
+            >
+              {english ? (
+                <svg aria-hidden="true" width="19" height="14" viewBox="0 0 20 14">
+                  <rect width="20" height="14" rx="2" fill="#009c3b" />
+                  <path d="M10 2 18 7 10 12 2 7Z" fill="#ffdf00" />
+                  <circle cx="10" cy="7" r="3.2" fill="#002776" />
+                  <path d="M7 6.6c1.9-.2 3.8.3 5.5 1.5" fill="none" stroke="#fff" stroke-width=".65" />
+                </svg>
+              ) : (
+                <svg aria-hidden="true" width="19" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d60a5" stroke-width="1.7">
+                  <circle cx="12" cy="12" r="9" fill="#d9edff" />
+                  <ellipse cx="12" cy="12" rx="4" ry="9" />
+                  <path d="M3 12h18" />
+                </svg>
+              )}
+              {english ? 'PT' : 'EN'}
+            </a>
+          </li>
         </ul>
       </nav>
     </header>
     <main id="conteudo" class:list={['container', { 'container-wide': wide }]}>
       <slot />
     </main>
+    <script>
+      const choice = document.querySelector<HTMLAnchorElement>('[data-language-choice]');
+      choice?.addEventListener('click', () => {
+        try {
+          localStorage.setItem('portfolio-language', choice.dataset.languageChoice ?? '');
+        } catch {
+          // The link still navigates when storage is unavailable.
+        }
+      });
+    </script>
   </body>
 </html>

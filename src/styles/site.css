@@ -104,3 +104,18 @@ a:focus-visible {
 .skip-link:focus {
   transform: translateY(0);
 }
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.5rem;
+  border: 1px solid #d9dfdc;
+  border-radius: 0.35rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.language-switch:hover {
+  text-decoration: underline;
+}
