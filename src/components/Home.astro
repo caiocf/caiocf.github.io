@@ -36,7 +36,16 @@ const highlights = [
   },
 ];
 
-const tracks = [
+type CatalogLab = {
+  title: string;
+  description: string;
+  href: string;
+  keywords: string;
+  en: [string, string];
+  related?: { href: string; title: string; en: string };
+};
+
+const tracks: { id: string; title: string; labs: CatalogLab[] }[] = [
   {
     id: 'pipelines',
     title: text('Integração e pipelines', 'Integration and pipelines'),
@@ -45,13 +54,14 @@ const tracks = [
       { title: 'Kinesis, Lambda e S3', description: 'Envie registros ao Kinesis, processe-os com Lambda e confira os arquivos gravados no S3.', href: lab('kinesis/kinesis-data-stream-lambda-consumer'), keywords: 'streaming eventos consumo serverless Terraform', en: ["Kinesis, Lambda and S3", "Send records to Kinesis, process them with Lambda and inspect the resulting files in S3."] },
       { title: 'Replicação Kafka com MirrorMaker', description: 'Explore a replicação de tópicos entre clusters Kafka com exemplos de MirrorMaker 1 e 2 em Docker Compose.', href: `${profile}/kafka_mirror_maker`, keywords: 'disaster recovery recuperação de desastre mensageria streaming', en: ["Kafka replication with MirrorMaker", "Replicate topics across Kafka clusters with MirrorMaker 1 and 2 examples in Docker Compose."] },
       { title: 'Hadoop local com HDFS e YARN', description: 'Monte um cluster com Docker Compose, valide os nós e acompanhe um job MapReduce do HDFS ao YARN.', href: `${profile}/hadoop_lab`, keywords: 'sistemas distribuídos armazenamento HDFS MapReduce big data', en: ["Local Hadoop with HDFS and YARN", "Start a cluster with Docker Compose, verify its nodes and follow a MapReduce job."] },
-      { title: 'ETL incremental com Glue e Athena', description: 'Transforme CSV em Parquet particionado e consulte o resultado no Athena. O lab mostra onde entram os job bookmarks.', href: lab('glue/simple-glue-job'), keywords: 'processamento batch dados S3 Spark Terraform', en: ["Incremental ETL with Glue and Athena", "Convert CSV to partitioned Parquet, query it in Athena and see how job bookmarks fit in."] },
+      { title: 'ETL incremental com Glue e Athena', description: 'Transforme CSV em Parquet particionado e consulte o resultado no Athena. O lab mostra onde entram os job bookmarks.', href: lab('glue/simple-glue-job'), keywords: 'processamento batch dados S3 Spark Terraform crawler SQS catálogo event notifications', en: ['Incremental ETL with Glue and Athena', 'Convert CSV to partitioned Parquet, query it in Athena and see how job bookmarks fit in.'], related: { href: lab('glue/crawlers-csv-glue-table-s3-notification'), title: 'Veja também: Glue Crawler com S3 e SQS', en: 'Related lab: Glue Crawler with S3 and SQS' } },
     ],
   },
   {
     id: 'redes',
     title: text('Redes e conectividade', 'Networking and connectivity'),
     labs: [
+      { title: 'API Gateway REST com VPC Link e NLB interno', description: 'Chame uma API REST e acompanhe a requisição até o PetStore atrás de um NLB interno.', href: lab('applications/api-gateway-nlb-private'), keywords: 'VPC Link backend privado OpenAPI EC2 integração privada Terraform', en: ['API Gateway REST with VPC Link and an internal NLB', 'Call a REST API and follow the request through VPC Link to PetStore behind an internal NLB.'] },
       { title: 'VPC Endpoints para EC2, S3 e SSM', description: 'Explore endpoints Gateway e Interface e teste o acesso a serviços AWS a partir de uma instância em rede privada.', href: lab('vpc/vpc-endpoint'), keywords: 'PrivateLink VPC Endpoint endpoints privados IAM Terraform', en: ["VPC endpoints for EC2, S3 and SSM", "Explore gateway and interface endpoints and test AWS service access from a private instance."] },
       { title: 'VPC Peering entre regiões', description: 'Conecte VPCs em duas regiões e confira as rotas e a resolução DNS entre elas.', href: lab('vpc/vpc-peering'), keywords: 'conectividade inter-regional roteamento DNS Terraform', en: ["Cross-region VPC peering", "Connect VPCs in two regions and check their routes and DNS resolution."] },
       { title: 'VPN Site-to-Site com pfSense', description: 'Configure a ligação entre uma VPC e uma rede de laboratório com pfSense e teste a conectividade nos dois sentidos.', href: lab('vpc/vpn-site-to-site'), keywords: 'túnel IPsec rede híbrida Terraform', en: ["Site-to-site VPN with pfSense", "Connect a VPC to a pfSense lab network and test traffic in both directions."] },
@@ -64,6 +74,7 @@ const tracks = [
       { title: 'ECS em EC2 com ALB e Auto Scaling', description: 'Acompanhe o deploy da aplicação BIA e confira a saúde dos targets e as métricas de escalabilidade.', href: lab('ecs/ecs-ecs-asg-alb'), keywords: 'containers balanceador load balancer ECS Terraform', en: ["ECS on EC2 with ALB and Auto Scaling", "Deploy the BIA application and check target health and scaling metrics."] },
       { title: 'VPC Flow Logs no OpenSearch', description: 'Acompanhe o fluxo dos registros de rede pelo CloudWatch Logs e Lambda até o OpenSearch.', href: lab('opensearch/opensearch-vpc-flow-logs'), keywords: 'observabilidade tráfego VPC Elasticsearch Terraform', en: ["VPC Flow Logs in OpenSearch", "Follow network flow logs through CloudWatch Logs and Lambda into OpenSearch."] },
       { title: 'Logs de Spring Boot com ELK', description: 'Gere logs em uma aplicação Java e acompanhe o fluxo pelo Logstash até a consulta no Kibana.', href: `${profile}/app_stack_elk`, keywords: 'observabilidade Elasticsearch Kibana Logstash logging', en: ["Spring Boot logs with ELK", "Generate Java application logs, pass them through Logstash and find them in Kibana."] },
+      { title: 'Cópia em massa com S3 Inventory e Batch Operations', description: 'Use um manifesto para copiar objetos existentes entre buckets e confira o relatório de conclusão do job.', href: lab('s3/s3-inventory-batch-copy'), keywords: 'armazenamento storage inventário manifesto manifest migração cópia pontual completion report Terraform', en: ['Bulk copy with S3 Inventory and Batch Operations', 'Use a manifest to copy existing objects between buckets and check the job completion report.'] },
       { title: 'Alertas de custo com AWS Budgets', description: 'Configure alertas distintos para gasto real e previsão de gasto no mês.', href: lab('aws-budgets/budget-forecast-actual'), keywords: 'FinOps custos orçamento faturamento Terraform', en: ["Cost alerts with AWS Budgets", "Configure separate alerts for actual expenses and forecasted monthly spend."] },
     ],
   },
@@ -145,10 +156,11 @@ const tracks = [
       <section class="track" aria-labelledby={id} data-lab-group>
         <h3 id={id}>{title}</h3>
         <ul class="lab-grid">
-          {labs.map(({ title: labTitle, description, href, keywords, en }) => (
+          {labs.map(({ title: labTitle, description, href, keywords, en, related }) => (
             <li data-lab data-track={id} data-keywords={`${title} ${keywords}`}>
               <h4><a href={href}>{text(labTitle, en[0])}</a></h4>
               <p>{text(description, en[1])}</p>
+              {related && <p><a href={related.href}>{text(related.title, related.en)}</a></p>}
             </li>
           ))}
         </ul>
