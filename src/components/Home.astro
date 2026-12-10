@@ -118,11 +118,12 @@ const tracks: { id: string; title: string; labs: CatalogLab[] }[] = [
 ];
 ---
 
-<Layout title={text('AWS na prática', 'Hands-on AWS')} locale={locale} page="home" wide>
-  <h1>{text("Engenharia e arquitetura na AWS", "AWS engineering and architecture")}</h1>
+<Layout title={text('Portfólio de engenharia', 'Engineering portfolio')} locale={locale} page="home" wide>
+  <h1>{text("Engenharia de software, dados e nuvem", "Software, data, and cloud engineering")}</h1>
   <p class="byline">{text("Laboratórios e vídeos de Caio Ferreira", "Labs and videos by Caio Ferreira")}</p>
 
-  <p>{text("Aqui compartilho o que venho testando sobre CDC, integração entre sistemas e redes na AWS. Em cada lab, mostro como montei o ambiente e como conferir o resultado.", "I share what I have been testing in CDC, system integration and AWS networking. Each lab shows how I set up the environment and how to verify the result.")}</p>
+  <p>{text("Compartilho projetos práticos de APIs em Java, pipelines de dados com Kafka, infraestrutura em nuvem e desenvolvimento assistido por agentes de IA. Nos labs, mostro como montar o ambiente e validar o resultado.", "I share hands-on projects in Java APIs, Kafka data pipelines, cloud infrastructure, and AI-assisted development. The labs show how to set up the environment and verify the results.")}</p>
+  <p><a href={repository}>{text("Ver o repositório de estudos AWS no GitHub", "View the AWS study labs repository on GitHub")}</a></p>
 
   <form class="lab-filter" id="lab-filter" role="search" aria-labelledby="lab-filter-title" hidden>
     <h2 id="lab-filter-title">{text("Buscar labs", "Search labs")}</h2>
@@ -183,7 +184,6 @@ const tracks: { id: string; title: string; labs: CatalogLab[] }[] = [
       </section>
     ))}
 
-    <p><a href={repository}>{text("Ver o repositório completo no GitHub", "See the full repository on GitHub")}</a></p>
   </section>
 
   <section aria-labelledby="videos">
